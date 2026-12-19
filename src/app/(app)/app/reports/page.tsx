@@ -7,7 +7,7 @@ import { FlowChart } from "@/components/app/Charts";
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ m?: string }> }) {
   const { m } = await searchParams; const c = await getCtx();
-  const [{ data: tx }, { data: ac }] = await Promise.all([c.sb.from("transactions").select("*").eq("org_id", c.org.id).limit(5000), c.sb.from("accounts").select("*").eq("org_id", c.org.id)]);
+  const [{ data: tx }, { data: ac }] = await Promise.all([c.sb.from("fl_transactions").select("*").eq("org_id", c.org.id).limit(5000), c.sb.from("fl_accounts").select("*").eq("org_id", c.org.id)]);
   const T = (tx || []) as Txn[]; const met = computeMetrics(T, (ac || []) as Acct[]);
   if (!met.series.length) return <><PageHead title="Reports" /><Empty title="No data to report on" text="Load the sample company or import transactions first." /></>;
   const month = m && met.series.some((s) => s.month === m) ? m : met.latestMonth!; const pl = profitAndLoss(T, month);

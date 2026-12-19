@@ -6,7 +6,7 @@ import { AttachField } from "@/components/app/Uploader";
 import { createBill, setBillStatus } from "../actions";
 
 export default async function Page() {
-  const c = await getCtx(); const { data } = await c.sb.from("bills").select("*").eq("org_id", c.org.id).order("due_date", { ascending: true, nullsFirst: false });
+  const c = await getCtx(); const { data } = await c.sb.from("fl_bills").select("*").eq("org_id", c.org.id).order("due_date", { ascending: true, nullsFirst: false });
   const B = data || []; const sum = (s: string) => B.filter((b) => b.status === s).reduce((a, b) => a + n(b.amount), 0); const today = new Date().toISOString().slice(0, 10);
   const aging = [["Current", (b: { due_date: string | null }) => !b.due_date || b.due_date >= today], ["1–30 days late", (b: { due_date: string | null }) => !!b.due_date && b.due_date < today && (Date.now() - +new Date(b.due_date)) / 864e5 <= 30], ["31+ days late", (b: { due_date: string | null }) => !!b.due_date && (Date.now() - +new Date(b.due_date)) / 864e5 > 30]] as const;
   return (<>

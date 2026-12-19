@@ -12,7 +12,7 @@ export function SignupForm() {
     const f = new FormData(e.currentTarget);
     const { data, error } = await supabaseBrowser().auth.signUp({
       email: String(f.get("email")), password: String(f.get("password")),
-      options: { data: { full_name: String(f.get("name")), company_name: String(f.get("company")) }, emailRedirectTo: `${location.origin}/auth/callback` },
+      options: { data: { app: "fundledger", full_name: String(f.get("name")), company_name: String(f.get("company")) }, emailRedirectTo: `${location.origin}/auth/callback` },
     });
     if (error) { setErr(error.message); setBusy(false); return; }
     if (!data.session) { setSent(true); setBusy(false); return; } // email confirmation is enabled on the project

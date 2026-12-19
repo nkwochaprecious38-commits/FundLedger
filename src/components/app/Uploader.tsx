@@ -11,7 +11,7 @@ async function upload(orgId: string, folder: string, file: File) {
   if (!OK.test(file.type)) throw new Error("Only images and PDFs are supported.");
   if (file.size > 10 * 1024 * 1024) throw new Error("Files must be 10 MB or smaller.");
   const path = `${orgId}/${folder}/${crypto.randomUUID()}-${file.name.replace(/[^\w.\-]/g, "_")}`;
-  const { error } = await supabaseBrowser().storage.from("documents").upload(path, file, { contentType: file.type });
+  const { error } = await supabaseBrowser().storage.from("fl-documents").upload(path, file, { contentType: file.type });
   if (error) throw new Error(error.message.includes("not found") ? "Storage bucket missing. Run the SQL migration." : error.message);
   return path;
 }

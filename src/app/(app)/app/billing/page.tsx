@@ -6,8 +6,8 @@ import { Badge, Progress, statusTone } from "@/components/app/ui";
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ plan?: string; paid?: string }> }) {
   const sp = await searchParams; const c = await getCtx();
-  const { data: usage } = await c.sb.from("usage_events").select("*").eq("org_id", c.org.id).order("created_at", { ascending: false }).limit(15);
-  const { count } = await c.sb.from("transactions").select("id", { count: "exact", head: true }).eq("org_id", c.org.id).gte("created_at", c.monthStart.toISOString());
+  const { data: usage } = await c.sb.from("fl_usage_events").select("*").eq("org_id", c.org.id).order("created_at", { ascending: false }).limit(15);
+  const { count } = await c.sb.from("fl_transactions").select("id", { count: "exact", head: true }).eq("org_id", c.org.id).gte("created_at", c.monthStart.toISOString());
   const link = (base: string) => { if (!base) return "#"; const u = new URL(base); u.searchParams.set("client_reference_id", c.org.id); if (c.user.email) u.searchParams.set("prefilled_email", c.user.email); return u.toString(); };
   const status = c.sub?.status || "trial";
   return (<>

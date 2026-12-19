@@ -4,7 +4,7 @@ import { ActionForm, Badge } from "@/components/app/ui";
 import { changePassword, updateProfile } from "../actions";
 
 export default async function Page() {
-  const c = await getCtx(); const { data: members } = await c.sb.from("organization_members").select("user_id,role").eq("org_id", c.org.id);
+  const c = await getCtx(); const { data: members } = await c.sb.from("fl_organization_members").select("user_id,role").eq("org_id", c.org.id);
   return (<>
     <PageHead title="Settings" sub="Your profile, workspace and security." />
     <div className="grid gap-4 lg:grid-cols-2">

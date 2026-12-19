@@ -7,7 +7,7 @@ import { closeMonth, reopenMonth } from "../actions";
 
 export default async function Page() {
   const c = await getCtx(); const period = new Date().toISOString().slice(0, 7) + "-01";
-  const [{ data: tx }, { data: ac }, { data: cl }, { data: rcs }] = await Promise.all([c.sb.from("transactions").select("*").eq("org_id", c.org.id), c.sb.from("accounts").select("*").eq("org_id", c.org.id), c.sb.from("closes").select("*").eq("org_id", c.org.id).eq("period", period).maybeSingle(), c.sb.from("transactions").select("id,amount,receipt_id").eq("org_id", c.org.id).lte("amount", -75).is("receipt_id", null)]);
+  const [{ data: tx }, { data: ac }, { data: cl }, { data: rcs }] = await Promise.all([c.sb.from("fl_transactions").select("*").eq("org_id", c.org.id), c.sb.from("fl_accounts").select("*").eq("org_id", c.org.id), c.sb.from("fl_closes").select("*").eq("org_id", c.org.id).eq("period", period).maybeSingle(), c.sb.from("fl_transactions").select("id,amount,receipt_id").eq("org_id", c.org.id).lte("amount", -75).is("receipt_id", null)]);
   const T = (tx || []) as Txn[], A = (ac || []) as Acct[]; const p = closeProgress(T, A); const closed = cl?.status === "closed";
   const items: [string, boolean, string, string][] = [
     ["Every transaction categorized", p.uncategorized === 0 && p.total > 0, `${p.uncategorized} uncategorized`, "AI"],

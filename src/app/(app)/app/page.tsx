@@ -10,11 +10,11 @@ import { loadSample } from "./actions";
 export default async function Dashboard() {
   const c = await getCtx();
   const [{ data: tx }, { data: ac }, { data: bills }, { data: rules }, { data: receipts }] = await Promise.all([
-    c.sb.from("transactions").select("*").eq("org_id", c.org.id).order("posted_on", { ascending: false }).limit(3000),
-    c.sb.from("accounts").select("*").eq("org_id", c.org.id),
-    c.sb.from("bills").select("status,amount").eq("org_id", c.org.id),
-    c.sb.from("rules").select("id").eq("org_id", c.org.id),
-    c.sb.from("receipts").select("id").eq("org_id", c.org.id),
+    c.sb.from("fl_transactions").select("*").eq("org_id", c.org.id).order("posted_on", { ascending: false }).limit(3000),
+    c.sb.from("fl_accounts").select("*").eq("org_id", c.org.id),
+    c.sb.from("fl_bills").select("status,amount").eq("org_id", c.org.id),
+    c.sb.from("fl_rules").select("id").eq("org_id", c.org.id),
+    c.sb.from("fl_receipts").select("id").eq("org_id", c.org.id),
   ]);
   const T = (tx || []) as Txn[], A = (ac || []) as Acct[];
   const m = computeMetrics(T, A), cp = closeProgress(T, A);

@@ -7,7 +7,7 @@ import { createAccount, loadSample } from "../actions";
 
 export default async function Page() {
   const c = await getCtx();
-  const [{ data: ac }, { data: tx }] = await Promise.all([c.sb.from("accounts").select("*").eq("org_id", c.org.id).order("created_at"), c.sb.from("transactions").select("*").eq("org_id", c.org.id).order("posted_on", { ascending: false }).limit(3000)]);
+  const [{ data: ac }, { data: tx }] = await Promise.all([c.sb.from("fl_accounts").select("*").eq("org_id", c.org.id).order("created_at"), c.sb.from("fl_transactions").select("*").eq("org_id", c.org.id).order("posted_on", { ascending: false }).limit(3000)]);
   const A = (ac || []) as Acct[], T = (tx || []) as Txn[];
   return (<>
     <PageHead title="Reconciliations" sub="Statement balance against ledger balance. Matching is plain arithmetic, never generated, and an account only reconciles at a $0.00 difference." />

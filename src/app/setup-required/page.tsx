@@ -10,7 +10,7 @@ export const metadata = { title: "Workspace setup required", robots: { index: fa
 export default async function Page() {
   const sb = await supabaseServer(); const { data: { user } } = await sb.auth.getUser();
   if (!user) redirect("/login");
-  const { data: mem } = await sb.from("organization_members").select("org_id").eq("user_id", user.id).limit(1).maybeSingle();
+  const { data: mem } = await sb.from("fl_organization_members").select("org_id").eq("user_id", user.id).limit(1).maybeSingle();
   if (mem) redirect("/app");
   return (
     <div className="mx-auto flex min-h-screen max-w-[640px] flex-col justify-center px-6 py-16">

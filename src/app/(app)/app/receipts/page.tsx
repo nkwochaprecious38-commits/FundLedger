@@ -6,7 +6,7 @@ import { ReceiptRow } from "@/components/app/ReceiptRow";
 
 export default async function Page() {
   const c = await getCtx();
-  const [{ data: rcs }, { data: tx }] = await Promise.all([c.sb.from("receipts").select("*").eq("org_id", c.org.id).order("created_at", { ascending: false }), c.sb.from("transactions").select("id,vendor,posted_on,amount,receipt_id").eq("org_id", c.org.id).lt("amount", 0).order("posted_on", { ascending: false }).limit(400)]);
+  const [{ data: rcs }, { data: tx }] = await Promise.all([c.sb.from("fl_receipts").select("*").eq("org_id", c.org.id).order("created_at", { ascending: false }), c.sb.from("fl_transactions").select("id,vendor,posted_on,amount,receipt_id").eq("org_id", c.org.id).lt("amount", 0).order("posted_on", { ascending: false }).limit(400)]);
   const noReceipt = (tx || []).filter((t) => !t.receipt_id && n(t.amount) <= -75);
   const options = (tx || []).filter((t) => !t.receipt_id).map((t) => ({ id: t.id, label: `${t.posted_on} · ${t.vendor} · ${usd2(n(t.amount))}` }));
   const matched = (rcs || []).filter((r) => r.status === "matched").length;

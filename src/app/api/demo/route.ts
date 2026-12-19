@@ -8,7 +8,7 @@ export async function POST(req: Request) {
   const parsed = schema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "Please check your details and try again." }, { status: 400 });
   const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, { auth: { persistSession: false } });
-  const { error } = await sb.from("demo_requests").insert(parsed.data);
+  const { error } = await sb.from("fl_demo_requests").insert(parsed.data);
   if (error) {
     console.error("demo_requests insert failed", error.message);
     return NextResponse.json({ error: "We couldn't save your request right now. Please email hello@fundledger.app." }, { status: 503 });

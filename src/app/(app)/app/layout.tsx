@@ -7,7 +7,7 @@ export const metadata = { title: "App", robots: { index: false } };
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const c = await getCtx();
-  const { count } = await c.sb.from("notifications").select("id", { count: "exact", head: true }).eq("org_id", c.org.id).eq("read", false);
+  const { count } = await c.sb.from("fl_notifications").select("id", { count: "exact", head: true }).eq("org_id", c.org.id).eq("read", false);
   return (
     <ToastProvider>
       <div className="min-h-screen bg-[#f8fafa]">

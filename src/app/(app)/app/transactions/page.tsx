@@ -9,9 +9,9 @@ import { addTransaction, loadSample } from "../actions";
 const TABS = [["", "All"], ["uncategorized", "Uncategorized"], ["needs_review", "Needs review"], ["ai_coded", "AI-coded"], ["approved", "Approved"]] as const;
 export default async function Page({ searchParams }: { searchParams: Promise<{ status?: string; q?: string }> }) {
   const { status = "", q = "" } = await searchParams; const c = await getCtx();
-  let query = c.sb.from("transactions").select("*").eq("org_id", c.org.id).order("posted_on", { ascending: false }).limit(300);
+  let query = c.sb.from("fl_transactions").select("*").eq("org_id", c.org.id).order("posted_on", { ascending: false }).limit(300);
   if (status) query = query.eq("status", status); if (q) query = query.ilike("vendor", `%${q.replace(/[%,]/g, "")}%`);
-  const [{ data }, { data: accts }, { count }] = await Promise.all([query, c.sb.from("accounts").select("id,name").eq("org_id", c.org.id), c.sb.from("transactions").select("id", { count: "exact", head: true }).eq("org_id", c.org.id)]);
+  const [{ data }, { data: accts }, { count }] = await Promise.all([query, c.sb.from("fl_accounts").select("id,name").eq("org_id", c.org.id), c.sb.from("fl_transactions").select("id", { count: "exact", head: true }).eq("org_id", c.org.id)]);
   const T = (data || []) as Txn[]; const an = new Map((accts || []).map((a) => [a.id, a.name]));
   return (<>
     <PageHead title="Transactions" sub="Every line is coded by your saved rules first, then the AI. Anything below the 90% confidence bar goes to review."><ImportCsv /><ApproveAllButton /><CategorizeButton /></PageHead>

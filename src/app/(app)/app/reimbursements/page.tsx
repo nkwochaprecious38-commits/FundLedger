@@ -6,7 +6,7 @@ import { AttachField } from "@/components/app/Uploader";
 import { createReimbursement, setReimbStatus } from "../actions";
 
 export default async function Page() {
-  const c = await getCtx(); const { data } = await c.sb.from("reimbursements").select("*").eq("org_id", c.org.id).order("created_at", { ascending: false }); const R = data || [];
+  const c = await getCtx(); const { data } = await c.sb.from("fl_reimbursements").select("*").eq("org_id", c.org.id).order("created_at", { ascending: false }); const R = data || [];
   return (<>
     <PageHead title="Reimbursements" sub="Submit expense claims with receipts, approve or reject them, and paid claims post to your ledger." />
     <div className="card p-6"><b>Submit a claim</b><ActionForm action={createReimbursement} submit="Submit claim" className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"><div><label className="label">Employee</label><input name="employee" required className="input" /></div><div><label className="label">Description</label><input name="description" required className="input" /></div><div><label className="label">Amount</label><input name="amount" type="number" step="0.01" min="0.01" required className="input" /></div><div><label className="label">Expense date</label><input name="date" type="date" className="input" /></div><div><label className="label">Category</label><select name="category" className="input"><option value="">Choose later</option>{CATEGORIES.filter((x) => !["Revenue", "Deferred Revenue", "Transfers"].includes(x)).map((x) => <option key={x}>{x}</option>)}</select></div><AttachField orgId={c.org.id} folder="reimbursements" /></ActionForm></div>

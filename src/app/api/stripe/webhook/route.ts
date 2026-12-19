@@ -27,16 +27,16 @@ export async function POST(req: Request) {
     const orgId = obj.client_reference_id as string | undefined; const plan = PLAN_BY_AMOUNT[obj.amount_total as number];
     if (!orgId || !plan) return NextResponse.json({ received: true, ignored: "no org reference or unknown amount" });
     const end = new Date(); end.setMonth(end.getMonth() + 1);
-    const { error } = await db.from("subscriptions").upsert({ org_id: orgId, plan, status: "active", stripe_customer_id: obj.customer ?? null, stripe_payment_id: obj.subscription ?? obj.payment_intent ?? obj.id, amount_paid: obj.amount_total, current_period_end: end.toISOString(), updated_at: new Date().toISOString() }, { onConflict: "org_id" });
+    const { error } = await db.from("fl_subscriptions").upsert({ org_id: orgId, plan, status: "active", stripe_customer_id: obj.customer ?? null, stripe_payment_id: obj.subscription ?? obj.payment_intent ?? obj.id, amount_paid: obj.amount_total, current_period_end: end.toISOString(), updated_at: new Date().toISOString() }, { onConflict: "org_id" });
     if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-    await db.from("notifications").insert({ org_id: orgId, title: `${plan[0].toUpperCase() + plan.slice(1)} plan activated`, body: "Stripe confirmed your payment.", href: "/app/billing" });
+    await db.from("fl_notifications").insert({ org_id: orgId, title: `${plan[0].toUpperCase() + plan.slice(1)} plan activated`, body: "Stripe confirmed your payment.", href: "/app/billing" });
   } else if (event.type === "invoice.paid" && obj.customer) {
     const end = new Date((obj.lines?.data?.[0]?.period?.end ?? Date.now() / 1000 + 2592000) * 1000);
-    await db.from("subscriptions").update({ status: "active", current_period_end: end.toISOString(), updated_at: new Date().toISOString() }).eq("stripe_customer_id", obj.customer);
+    await db.from("fl_subscriptions").update({ status: "active", current_period_end: end.toISOString(), updated_at: new Date().toISOString() }).eq("stripe_customer_id", obj.customer);
   } else if (event.type === "invoice.payment_failed" && obj.customer) {
-    await db.from("subscriptions").update({ status: "past_due", updated_at: new Date().toISOString() }).eq("stripe_customer_id", obj.customer);
+    await db.from("fl_subscriptions").update({ status: "past_due", updated_at: new Date().toISOString() }).eq("stripe_customer_id", obj.customer);
   } else if (event.type === "customer.subscription.deleted" && obj.customer) {
-    await db.from("subscriptions").update({ status: "canceled", updated_at: new Date().toISOString() }).eq("stripe_customer_id", obj.customer);
+    await db.from("fl_subscriptions").update({ status: "canceled", updated_at: new Date().toISOString() }).eq("stripe_customer_id", obj.customer);
   }
   return NextResponse.json({ received: true });
 }

@@ -5,7 +5,7 @@ AI bookkeeping and finance workspace: marketing site plus authenticated app (Nex
 ## Setup
 1. `npm install`
 2. Copy `.env.example` to `.env.local` and fill the values (never commit it).
-3. **Run `supabase/migrations/0001_fundledger_schema.sql` in the Supabase SQL editor** (idempotent). Until you do, `/app` shows `/setup-required`.
+3. **Run `supabase/migrations/0001_fundledger_schema.sql` (all objects are prefixed `fl_`, so it is safe in a Supabase project shared with other apps; the signup trigger only acts on users signing up through FundLedger) in the Supabase SQL editor** (idempotent). Until you do, `/app` shows `/setup-required`.
 4. In Supabase Auth settings add your site URL and `<site>/auth/callback` as redirect URLs.
 5. `npm run dev` (or `npm run build && npm start`).
 

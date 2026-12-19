@@ -8,9 +8,9 @@ import { deleteRule } from "../actions";
 export default async function Page() {
   const c = await getCtx();
   const [{ data: q }, { data: rules }, { data: comments }] = await Promise.all([
-    c.sb.from("transactions").select("*").eq("org_id", c.org.id).eq("status", "needs_review").order("posted_on", { ascending: false }),
-    c.sb.from("rules").select("*").eq("org_id", c.org.id).order("created_at", { ascending: false }),
-    c.sb.from("comments").select("*").eq("org_id", c.org.id).order("created_at"),
+    c.sb.from("fl_transactions").select("*").eq("org_id", c.org.id).eq("status", "needs_review").order("posted_on", { ascending: false }),
+    c.sb.from("fl_rules").select("*").eq("org_id", c.org.id).order("created_at", { ascending: false }),
+    c.sb.from("fl_comments").select("*").eq("org_id", c.org.id).order("created_at"),
   ]);
   const T = (q || []) as Txn[];
   return (<>

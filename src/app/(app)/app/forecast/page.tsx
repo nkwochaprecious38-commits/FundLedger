@@ -5,7 +5,7 @@ import { CashChart } from "@/components/app/Charts";
 
 export default async function Page() {
   const c = await getCtx();
-  const [{ data: tx }, { data: ac }] = await Promise.all([c.sb.from("transactions").select("*").eq("org_id", c.org.id).limit(5000), c.sb.from("accounts").select("*").eq("org_id", c.org.id)]);
+  const [{ data: tx }, { data: ac }] = await Promise.all([c.sb.from("fl_transactions").select("*").eq("org_id", c.org.id).limit(5000), c.sb.from("fl_accounts").select("*").eq("org_id", c.org.id)]);
   const m = computeMetrics((tx || []) as Txn[], (ac || []) as Acct[]);
   if (!m.series.length) return <><PageHead title="Forecast" /><Empty title="No data to forecast" text="Add transactions to project your cash." /></>;
   const scenarios = [["Current burn", m.burn], ["Burn −10%", m.burn * 0.9], ["Burn +20%", m.burn * 1.2]] as const;
