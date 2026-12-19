@@ -185,3 +185,23 @@ end $$;
 revoke all on function public.fl_ensure_workspace() from public, anon;
 grant execute on function public.fl_ensure_workspace() to authenticated;
 revoke all on function public.fl_bootstrap_user(auth.users) from public, anon, authenticated;
+
+-- ───────────── API grants (fl_ tables only; newer Supabase projects do not auto-grant) ─────────────
+grant usage on schema public to anon, authenticated, service_role;
+do $$
+declare t text;
+begin
+  foreach t in array array['fl_profiles','fl_organizations','fl_organization_members','fl_subscriptions','fl_accounts','fl_transactions','fl_rules','fl_receipts','fl_bills','fl_reimbursements','fl_comments','fl_closes','fl_usage_events','fl_notifications','fl_cfo_messages','fl_demo_requests'] loop
+    execute format('grant all on public.%I to service_role', t);
+  end loop;
+  foreach t in array array['fl_profiles','fl_accounts','fl_transactions','fl_rules','fl_receipts','fl_bills','fl_reimbursements','fl_comments','fl_closes','fl_notifications','fl_cfo_messages'] loop
+    execute format('grant select, insert, update, delete on public.%I to authenticated', t);
+  end loop;
+end $$;
+grant select, update on public.fl_organizations to authenticated;
+grant select on public.fl_organization_members, public.fl_subscriptions to authenticated;
+grant select, insert on public.fl_usage_events to authenticated;
+grant insert on public.fl_demo_requests to anon, authenticated;
+grant execute on function public.fl_is_org_member(uuid) to anon, authenticated;
+grant execute on function public.fl_ensure_workspace() to authenticated;
+notify pgrst, 'reload schema';
