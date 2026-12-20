@@ -2,7 +2,8 @@ import { Check } from "lucide-react";
 import { getCtx } from "@/lib/app";
 import { PLANS, CREDIT_COST } from "@/lib/plans";
 import { PageHead } from "@/components/app/PageHead";
-import { Badge, Progress, statusTone } from "@/components/app/ui";
+import { Badge, Progress } from "@/components/app/ui";
+import { statusTone } from "@/components/app/tone";
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ plan?: string; paid?: string }> }) {
   const sp = await searchParams; const c = await getCtx();

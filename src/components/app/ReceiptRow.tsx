@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { ActionButton, Badge, statusTone, useToast } from "./ui";
+import { ActionButton, Badge, useToast } from "./ui";
+import { statusTone } from "./tone";
 import { extractReceipt, matchReceipt, saveReceiptDetails, unmatchReceipt } from "@/app/(app)/app/actions";
 import { useRouter } from "next/navigation";
 

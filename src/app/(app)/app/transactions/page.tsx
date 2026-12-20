@@ -2,7 +2,8 @@ import Link from "next/link";
 import { getCtx } from "@/lib/app";
 import { n, usd2, type Txn } from "@/lib/finance";
 import { PageHead, Empty } from "@/components/app/PageHead";
-import { Badge, statusTone, ActionButton } from "@/components/app/ui";
+import { Badge, ActionButton } from "@/components/app/ui";
+import { statusTone } from "@/components/app/tone";
 import { AddTxnForm, ApproveAllButton, CategorizeButton, ImportCsv } from "@/components/app/TxnParts";
 import { addTransaction, loadSample } from "../actions";
 

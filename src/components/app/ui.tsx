@@ -18,9 +18,9 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
 }
 
 /** Button that runs a server action, shows a spinner and toasts the result. */
-export function ActionButton({ run, children, className = "btn btn-ghost !h-9 !px-3 !text-[13px]", confirm }: { run: () => Promise<R>; children: React.ReactNode; className?: string; confirm?: string }) {
+export function ActionButton({ run, args = [], children, className = "btn btn-ghost !h-9 !px-3 !text-[13px]", confirm }: { run: (...a: never[]) => Promise<R>; args?: unknown[]; children: React.ReactNode; className?: string; confirm?: string }) {
   const [pending, start] = useTransition(); const toast = useToast(); const r = useRouter();
-  return <button disabled={pending} className={className + " disabled:opacity-60"} onClick={() => { if (confirm && !window.confirm(confirm)) return; start(async () => { toast(await run()); r.refresh(); }); }}>{pending && <Loader2 size={14} className="animate-spin" />}{children}</button>;
+  return <button disabled={pending} className={className + " disabled:opacity-60"} onClick={() => { if (confirm && !window.confirm(confirm)) return; start(async () => { toast(await (run as (...a: unknown[]) => Promise<R>)(...args)); r.refresh(); }); }}>{pending && <Loader2 size={14} className="animate-spin" />}{children}</button>;
 }
 
 /** Form bound to a server action (prev, FormData) => R. Resets on success. */
@@ -34,6 +34,5 @@ export function Badge({ tone = "grey", children }: { tone?: "green" | "amber" | 
   const c = { green: "bg-jade-light text-jade-dark", amber: "bg-gold-light text-[#8a5a14]", grey: "bg-[#eef1f1] text-champion", red: "bg-[#fdecea] text-[#b3261e]", blue: "bg-sapphire-light text-sapphire-dark" }[tone];
   return <span className={`inline-block whitespace-nowrap rounded-full px-2.5 py-1 text-[12px] font-medium ${c}`}>{children}</span>;
 }
-export const statusTone = (s: string) => (s === "approved" || s === "paid" || s === "matched" || s === "reconciled" || s === "closed" || s === "active" ? "green" : s === "needs_review" || s === "pending" || s === "open" || s === "unmatched" ? "amber" : s === "rejected" || s === "past_due" || s === "canceled" ? "red" : s === "ai_coded" || s === "scheduled" || s === "extracted" ? "blue" : "grey") as "green" | "amber" | "grey" | "red" | "blue";
 
 export function Progress({ value, tone = "bg-jade-dark" }: { value: number; tone?: string }) { return <div className="h-2 overflow-hidden rounded-full bg-line"><div className={`h-full rounded-full transition-all ${tone}`} style={{ width: Math.min(100, Math.max(0, value)) + "%" }} /></div>; }
