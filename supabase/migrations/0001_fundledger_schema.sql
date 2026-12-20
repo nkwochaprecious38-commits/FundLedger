@@ -204,4 +204,6 @@ grant select, insert on public.fl_usage_events to authenticated;
 grant insert on public.fl_demo_requests to anon, authenticated;
 grant execute on function public.fl_is_org_member(uuid) to anon, authenticated;
 grant execute on function public.fl_ensure_workspace() to authenticated;
+grant usage on schema public to supabase_auth_admin;
+grant execute on function public.fl_handle_new_user() to supabase_auth_admin;
 notify pgrst, 'reload schema';
